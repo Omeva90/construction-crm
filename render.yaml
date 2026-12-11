@@ -1,0 +1,30 @@
+# Deploy a single-instance pilot with durable SQLite storage.
+# Review the monthly cost and access restrictions before enabling.
+services:
+  - type: web
+    name: buildline-crm
+    runtime: python
+    region: oregon
+    plan: starter
+    branch: main
+    buildCommand: python -m unittest discover -s tests -v
+    startCommand: python app.py
+    healthCheckPath: /
+    numInstances: 1
+    disk:
+      name: crm-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: CRM_HOST
+        value: 0.0.0.0
+      - key: CRM_DB
+        value: /opt/render/project/src/data/crm.sqlite3
+      - key: CRM_SECURE_COOKIE
+        value: "1"
+      - key: CRM_DEMO
+        value: "0"
+      - key: CRM_ADMIN_EMAIL
+        sync: false
+      - key: CRM_ADMIN_PASSWORD
+        sync: false
