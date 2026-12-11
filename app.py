@@ -163,7 +163,7 @@ def snapshot(c,u):
     if u['role']=='sales':
         for p in projects: p.pop('cost_cents',None)
     team=rows(c,'SELECT '+PUBLIC_USER+',email FROM users ORDER BY name') if u['role']=='admin' else []
-    log=rows(c,'SELECT a.*,u.name actor FROM audit a JOIN users u ON u.id=a.actor_id ORDER BY a.id DESC LIMIT 200') if u['role']=='admin' else []
+    log=rows(c,'SELECT a.*,u.name actor FROM audit a JOIN users u ON a.actor_id=u.id ORDER BY a.id DESC LIMIT 200') if u['role']=='admin' else []
     return dict(me={k:u[k] for k in PUBLIC_USER.split(',')},users=users,leads=leads,projects=projects,metrics_leads=allleads,metrics_projects=allprojects,team=team,audit=log,statuses=STATUSES,stages=PROJECT_STAGES,products=PRODUCTS)
 
 class Handler(BaseHTTPRequestHandler):
